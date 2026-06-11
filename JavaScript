@@ -1,0 +1,206 @@
+let propriedades = [];
+
+function cadastrar(){
+
+  let fazenda =
+  document.getElementById("fazenda").value;
+
+  let proprietario =
+  document.getElementById("proprietario").value;
+
+  let area =
+  document.getElementById("area").value;
+
+  let producao =
+  document.getElementById("producao").value;
+
+  let preservacao =
+  document.getElementById("preservacao").value;
+
+  let energia =
+  document.getElementById("energia").value;
+
+  let observacao =
+  document.getElementById("observacao").value;
+
+  if(
+    fazenda === "" ||
+    proprietario === "" ||
+    area === "" ||
+    preservacao === ""
+  ){
+    alert("Preencha os campos obrigatórios!");
+    return;
+  }
+
+  let selo = "";
+  let classe = "";
+
+  if(preservacao >= 80){
+    selo = "🌱 Sustentabilidade Excelente";
+    classe = "verde";
+  }
+  else if(preservacao >= 50){
+    selo = "⚠ Sustentabilidade Média";
+    classe = "amarelo";
+  }
+  else{
+    selo = "❌ Impacto Ambiental Alto";
+    classe = "vermelho";
+  }
+
+  propriedades.push({
+    fazenda,
+    proprietario,
+    area,
+    producao,
+    preservacao,
+    energia,
+    observacao,
+    selo,
+    classe
+  });
+
+  atualizarTela();
+  limpar();
+}
+
+function atualizarTela(){
+
+  let cards =
+  document.getElementById("cards");
+
+  cards.innerHTML = "";
+
+  propriedades.forEach((p,index)=>{
+
+    cards.innerHTML += `
+      <div class="card">
+
+        <h3>🚜 ${p.fazenda}</h3>
+
+        <div class="info">
+          <strong>Proprietário:</strong>
+          ${p.proprietario}
+        </div>
+
+        <div class="info">
+          <strong>Área:</strong>
+          ${p.area} hectares
+        </div>
+
+        <div class="info">
+          <strong>Produção:</strong>
+          ${p.producao}
+        </div>
+
+        <div class="info">
+          <strong>Preservação:</strong>
+          ${p.preservacao}%
+        </div>
+
+        <div class="info">
+          <strong>Energia Renovável:</strong>
+          ${p.energia}
+        </div>
+
+        <div class="info">
+          <strong>Observações:</strong>
+          ${p.observacao}
+        </div>
+
+        <div class="selo ${p.classe}">
+          ${p.selo}
+        </div>
+
+        <div class="acoes">
+          <button
+            class="editar"
+            onclick="editar(${index})">
+            Editar
+          </button>
+
+          <button
+            class="excluir"
+            onclick="excluir(${index})">
+            Excluir
+          </button>
+        </div>
+
+      </div>
+    `;
+  });
+
+  atualizarDashboard();
+}
+
+function atualizarDashboard(){
+
+  document.getElementById("total")
+  .innerHTML = propriedades.length;
+
+  let soma = 0;
+
+  propriedades.forEach(p=>{
+    soma += Number(p.preservacao);
+  });
+
+  let media = 0;
+
+  if(propriedades.length > 0){
+    media = soma / propriedades.length;
+  }
+
+  document.getElementById("media")
+  .innerHTML = media.toFixed(0) + "%";
+
+  let energia =
+  propriedades.filter(
+    p => p.energia === "Sim"
+  ).length;
+
+  document.getElementById("energiaTotal")
+  .innerHTML = energia;
+}
+
+function excluir(index){
+  propriedades.splice(index,1);
+  atualizarTela();
+}
+
+function editar(index){
+
+  let p = propriedades[index];
+
+  document.getElementById("fazenda").value =
+  p.fazenda;
+
+  document.getElementById("proprietario").value =
+  p.proprietario;
+
+  document.getElementById("area").value =
+  p.area;
+
+  document.getElementById("producao").value =
+  p.producao;
+
+  document.getElementById("preservacao").value =
+  p.preservacao;
+
+  document.getElementById("energia").value =
+  p.energia;
+
+  document.getElementById("observacao").value =
+  p.observacao;
+
+  excluir(index);
+}
+
+function limpar(){
+
+  document.getElementById("fazenda").value = "";
+  document.getElementById("proprietario").value = "";
+  document.getElementById("area").value = "";
+  document.getElementById("preservacao").value = "";
+  document.getElementById("observacao").value = "";
+}

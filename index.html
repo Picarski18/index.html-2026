@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Future Agro App - Propriedade Sustentável</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div>
+      <h1>🌱 Future Agro App</h1>
+      <p>
+        Sistema inteligente para cadastro e monitoramento
+        de propriedades rurais sustentáveis.
+      </p>
+    </div>
+  </header>
+
+  <!-- CONTAINER -->
+  <div class="container">
+
+    <!-- FORMULÁRIO -->
+    <div class="formulario">
+      <h2>Cadastro da Propriedade</h2>
+
+      <div class="grid">
+
+        <div class="campo">
+          <label>Nome da Fazenda</label>
+          <input type="text" id="fazenda" placeholder="Digite o nome">
+        </div>
+
+        <div class="campo">
+          <label>Proprietário</label>
+          <input type="text" id="proprietario" placeholder="Nome do proprietário">
+        </div>
+
+        <div class="campo">
+          <label>Tamanho da Área (hectares)</label>
+          <input type="number" id="area" placeholder="Ex: 250">
+        </div>
+
+        <div class="campo">
+          <label>Tipo de Produção</label>
+          <select id="producao">
+            <option>Soja</option>
+            <option>Milho</option>
+            <option>Café</option>
+            <option>Pecuária</option>
+            <option>Hortaliças</option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label>Preservação Ambiental (%)</label>
+          <input type="number" id="preservacao" placeholder="Ex: 75">
+        </div>
+
+        <div class="campo">
+          <label>Uso de Energia Renovável</label>
+          <select id="energia">
+            <option>Sim</option>
+            <option>Não</option>
+          </select>
+        </div>
+
+      </div>
+
+      <div class="campo observacao">
+        <label>Observações</label>
+        <textarea
+          id="observacao"
+          placeholder="Digite informações adicionais..."
+        ></textarea>
+      </div>
+
+      <div class="botao">
+        <button onclick="cadastrar()">
+          Salvar Propriedade
+        </button>
+      </div>
+    </div>
+
+    <!-- LISTA -->
+    <div class="cards" id="cards"></div>
+
+    <!-- DASHBOARD -->
+    <div class="dashboard">
+      <h2>📊 Painel Sustentável</h2>
+
+      <div class="estatisticas">
+
+        <div class="box">
+          <h3 id="total">0</h3>
+          <p>Propriedades</p>
+        </div>
+
+        <div class="box">
+          <h3 id="media">0%</h3>
+          <p>Média Sustentável</p>
+        </div>
+
+        <div class="box">
+          <h3 id="energiaTotal">0</h3>
+          <p>Usam Energia Limpa</p>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <p>
+      © 2026 Future Agro App |
+      Agro Forte, Futuro Sustentável
+    </p>
+  </footer>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
